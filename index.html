@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cardiovascular System Exam (Email Submission)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --fg: #0f172a;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffffaa;
+    }
+
+    /* Login card */
+    .login-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+    .login-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    .login-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      align-items: flex-end;
+    }
+    .field {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .field input {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .field input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .q-number {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-width: 26px;
+    }
+    .q-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .options {
+      margin-top: 4px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 2px 0;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .option:hover {
+      background: var(--accent-soft);
+    }
+    .option input {
+      margin: 0;
+    }
+    .option-label {
+      font-size: 0.92rem;
+    }
+
+    .controls {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, #f8fafc, transparent);
+      padding: 10px 0 4px;
+      margin-top: 8px;
+    }
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, box-shadow 0.15s, transform 0.05s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .btn-secondary:hover {
+      background: #cbd5f5;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+    .student-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    #result-summary {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .timer {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+    #score { display: none; }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 10px 10px; }
+      header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section" class="login-card">
+      <h2>Student Login</h2>
+      <p style="font-size:0.9rem;color:var(--muted);margin:0 0 4px;">
+        Please enter your details before starting the exam.
+      </p>
+
+      <div class="login-grid">
+        <div class="field">
+          <label for="student-name">Full Name</label>
+          <input id="student-name" type="text" placeholder="e.g. Ahmed Ali" />
+        </div>
+
+        <div class="field">
+          <label for="student-id">Student ID / University Number</label>
+          <input id="student-id" type="text" placeholder="e.g. 2025-00123" />
+        </div>
+
+        <button class="btn-primary" onclick="startExam()">Start Exam</button>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:8px;">
+        Time allowed: 1.5 minutes per question.
+      </p>
+    </div>
+
+    <!-- EXAM SECTION -->
+    <div id="exam-section" style="display:none;">
+      <header>
+        <h1>Cardiovascular System Exam</h1>
+        <p>Answer all questions carefully, then submit your exam once finished.</p>
+
+        <div class="meta">
+          <span class="badge">Course: Anatomy & Physiology</span>
+          <span class="badge">Topic: Cardiovascular System</span>
+          <span class="badge">Time: 1.5 minutes per question</span>
+        </div>
+
+        <div id="student-label" class="student-tag"></div>
+      </header>
+
+      <div id="questions-root"></div>
+
+      <div class="controls">
+        <div class="controls-inner">
+          <span id="timer" class="timer">Time remaining: --:--</span>
+          <button id="check-btn" class="btn-primary" onclick="checkAnswers()">Submit exam</button>
+          <button class="btn-secondary" onclick="handleNewAttempt()">New attempt</button>
+          <span id="score"></span>
+        </div>
+        <div id="result-summary"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INSTRUCTOR_EMAIL = "salahsud@gmail.com";
+
+    /* --- 20 Cardiovascular Questions Inserted --- */
+    const questions = [
+      {
+        q: "Which component of the cardiovascular system serves as the primary pumping organ for blood circulation?",
+        options: ["Lungs", "Heart", "Kidneys", "Liver"],
+        answer: "Heart"
+      },
+      {
+        q: "Which type of blood vessel has the thickest walls and carries blood away from the heart?",
+        options: ["Veins", "Capillaries", "Arteries", "Venules"],
+        answer: "Arteries"
+      },
+      {
+        q: "Which blood vessel type allows nutrient and gas exchange due to its one-cell-thick wall?",
+        options: ["Arteries", "Veins", "Capillaries", "Arterioles"],
+        answer: "Capillaries"
+      },
+      {
+        q: "Veins prevent backflow of blood primarily through the presence of:",
+        options: ["Elastic fibers", "Valves", "Thick smooth muscle", "Multiple branching points"],
+        answer: "Valves"
+      },
+      {
+        q: "Which circulation pathway carries blood between the heart and lungs?",
+        options: ["Systemic circulation", "Pulmonary circulation", "Coronary circulation", "Portal circulation"],
+        answer: "Pulmonary circulation"
+      },
+      {
+        q: "Which arteries are classified as elastic arteries?",
+        options: ["Radial and tibial arteries", "Renal and testicular arteries", "Aorta and major branches", "Femoral arteries"],
+        answer: "Aorta and major branches"
+      },
+      {
+        q: "Which type of anastomosis involves direct end-to-end connection between arteries?",
+        options: ["Arteriovenous shunt", "Portal-systemic connection", "Actual arterial anastomosis", "Venous plexus"],
+        answer: "Actual arterial anastomosis"
+      },
+      {
+        q: "Which vessel is an example of an end artery with no significant anastomoses?",
+        options: ["Radial artery", "Femoral artery", "Central artery of retina", "Brachial artery"],
+        answer: "Central artery of retina"
+      },
+      {
+        q: "Which blood vessel type is the main distributor of oxygenated blood throughout the body?",
+        options: ["Arterioles", "Aorta", "Venules", "Capillaries"],
+        answer: "Aorta"
+      },
+      {
+        q: "Which vessels drain blood from tissues and return it to the heart?",
+        options: ["Arteries", "Veins", "Capillaries", "Arterioles"],
+        answer: "Veins"
+      },
+      {
+        q: "Which heart chamber receives deoxygenated blood from the superior and inferior vena cava?",
+        options: ["Left atrium", "Left ventricle", "Right atrium", "Right ventricle"],
+        answer: "Right atrium"
+      },
+      {
+        q: "Which valve lies between the left atrium and left ventricle?",
+        options: ["Tricuspid valve", "Pulmonary valve", "Mitral valve", "Aortic valve"],
+        answer: "Mitral valve"
+      },
+      {
+        q: "Which structure initiates the intrinsic heartbeat as the natural pacemaker?",
+        options: ["AV node", "SA node", "Purkinje fibers", "Bundle branches"],
+        answer: "SA node"
+      },
+      {
+        q: "During the cardiac cycle, systole refers to:",
+        options: ["Relaxation of all chambers", "Contraction of heart chambers", "Passive ventricular filling", "Closing of semilunar valves only"],
+        answer: "Contraction of heart chambers"
+      },
+      {
+        q: "Which ECG component corresponds to ventricular depolarization? (I know it's hard-no such question in graded exam!)",
+        options: ["P wave", "T wave", "QRS complex", "ST segment"],
+        answer: "QRS complex"
+      },
+      {
+        q: "Which vessel delivers oxygen-rich blood to the systemic circulation?",
+        options: ["Pulmonary artery", "Pulmonary vein", "Aorta", "Superior vena cava"],
+        answer: "Aorta"
+      },
+      {
+        q: "Which coronary artery structure supplies the heart muscle itself?",
+        options: ["Superior vena cava", "Pulmonary trunk", "Coronary arteries", "Thoracic aorta"],
+        answer: "Coronary arteries"
+      },
+      {
+        q: "Which factor assists venous blood return to the heart?",
+        options: ["Elastic recoil of arteries", "High venous pressure", "Skeletal muscle contractions", "Semilunar valve closure"],
+        answer: "Skeletal muscle contractions"
+      },
+      {
+        q: "Which autonomic division slows the heart rate?",
+        options: ["Sympathetic nervous system", "Parasympathetic nervous system", "Somatic nervous system", "Enteric nervous system"],
+        answer: "Parasympathetic nervous system"
+      },
+      {
+        q: "Atherosclerosis primarily involves buildup of plaque in:",
+        options: ["Veins", "Arteries", "Capillaries", "Venules"],
+        answer: "Arteries"
+      }
+    ];
+
+    /* TIMER: 1.5 minutes per question */
+    const totalSeconds = Math.round(questions.length * 1.5 * 60);
+    let remainingSeconds = totalSeconds;
+    let timerId = null;
+
+    let studentInfo = { name: '', id: '' };
+    let hasSubmitted = false;
+
+    function renderQuestions() {
+      const root = document.getElementById('questions-root');
+      root.innerHTML = '';
+      questions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.index = index;
+
+        const header = document.createElement('div');
+        header.className = 'question-header';
+
+        const num = document.createElement('div');
+        num.className = 'q-number';
+        num.textContent = 'Q' + (index + 1) + '.';
+
+        const text = document.createElement('div');
+        text.className = 'q-text';
+        text.textContent = q.q;
+
+        header.appendChild(num);
+        header.appendChild(text);
+        card.appendChild(header);
+
+        const opts = document.createElement('div');
+        opts.className = 'options';
+
+        q.options.forEach((optText, optIndex) => {
+          const opt = document.createElement('label');
+          opt.className = 'option';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'q' + index;
+          input.value = optIndex;
+
+          const span = document.createElement('span');
+          span.className = 'option-label';
+          span.textContent = optText;
+
+          opt.appendChild(input);
+          opt.appendChild(span);
+          opts.appendChild(opt);
+        });
+
+        card.appendChild(opts);
+        root.appendChild(card);
+      });
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer');
+      if (!el) return;
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const mm = String(mins).padStart(2, '0');
+      const ss = String(secs).padStart(2, '0');
+      el.textContent = 'Time remaining: ' + mm + ':' + ss;
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          updateTimerDisplay();
+          clearInterval(timerId);
+          timerId = null;
+          if (!hasSubmitted) {
+            alert('Time is over. Your exam will be submitted automatically.');
+            checkAnswers();
+          }
+        } else {
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById('student-name');
+      const idInput = document.getElementById('student-id');
+      const name = nameInput.value.trim();
+      const id = idInput.value.trim();
+
+      if (!name) { alert('Please enter your full name.'); nameInput.focus(); return; }
+      if (!id) { alert('Please enter your Student ID.'); idInput.focus(); return; }
+
+      studentInfo.name = name;
+      studentInfo.id = id;
+
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('exam-section').style.display = 'block';
+      document.getElementById('student-label').textContent =
+        'Student: ' + studentInfo.name + ' (ID: ' + studentInfo.id + ')';
+
+      renderQuestions();
+      resetQuiz();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkAnswers() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+
+      const cards = document.querySelectorAll('.question-card');
+      let correctCount = 0;
+
+      cards.forEach(card => {
+        const index = parseInt(card.dataset.index, 10);
+        const q = questions[index];
+        const selected = card.querySelector('input[type="radio"]:checked');
+
+        if (selected) {
+          const selIndex = parseInt(selected.value, 10);
+          const correctIndex = q.options.indexOf(q.answer);
+          if (selIndex === correctIndex) correctCount++;
+        }
+      });
+
+      const scoreEl = document.getElementById('score');
+      const percentage = Math.round((correctCount / questions.length) * 100);
+      scoreEl.textContent = 'Score: ' + correctCount + '/' + questions.length + ' (' + percentage + '%)';
+
+      const summaryEl = document.getElementById('result-summary');
+      summaryEl.textContent =
+        'Your answers have been recorded. An email window will open now – please press Send.';
+
+      hasSubmitted = true;
+
+      document.querySelectorAll('input[type="radio"]').forEach(i => i.disabled = true);
+      document.getElementById('check-btn').disabled = true;
+
+      sendEmailLink();
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(i => { i.checked = false; i.disabled = false; });
+      document.getElementById('score').textContent = '';
+      document.getElementById('result-summary').textContent = '';
+
+      hasSubmitted = false;
+      document.getElementById('check-btn').disabled = false;
+
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleNewAttempt() {
+      resetQuiz();
+      startTimer();
+    }
+
+    function buildEmailBody(includeScore = false) {
+      const now = new Date();
+      const stamp = now.toISOString();
+
+      let text = '';
+      text += 'Cardiovascular System Exam Submission\n';
+      text += '------------------------------------------\n';
+      text += 'Student Name: ' + (studentInfo.name || '-') + '\n';
+      text += 'Student ID: ' + (studentInfo.id || '-') + '\n';
+      text += 'Timestamp: ' + stamp + '\n';
+
+      const cards = document.querySelectorAll('.question-card');
+      const letters = ['A','B','C','D','E','F'];
+
+      text += '\nAnswers:\n';
+      cards.forEach((card, idx) => {
+        const selected = card.querySelector('input[type="radio"]:checked');
+        const selIndex = selected ? parseInt(selected.value, 10) : null;
+        const sel = selIndex != null ? letters[selIndex] : '-';
+        text += 'Q' + (idx + 1) + ': ' + sel + '\n';
+      });
+
+      return text;
+    }
+
+    function sendEmailLink() {
+      const subject = 'Cardiovascular Exam Submission - ' + studentInfo.name + ' (' + studentInfo.id + ')';
+      const body = buildEmailBody(false);
+
+      const mailto =
+        'mailto:' + encodeURIComponent(INSTRUCTOR_EMAIL) +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    }
+
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
